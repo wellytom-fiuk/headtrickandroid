@@ -1,0 +1,2055 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>CHZ XITER</title>
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CHZ XITER">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --card: #141414;
+      --card-inner: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --text-muted: #888;
+      --text-dim: #555;
+      --toggle-off: #2e2e2e;
+      --toggle-on: #3d3d3d;
+      --success: #4ade80;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      touch-action: manipulation;
+    }
+
+    ::-webkit-scrollbar { width: 3px; height: 3px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 999px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #app {
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + var(--safe-top)) 12px calc(16px + var(--safe-bottom));
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      animation: slideUp 0.35s ease;
+    }
+
+    .content { padding: 22px 18px; }
+    @media (min-width: 400px) { .content { padding: 26px 22px; } }
+
+    /* ═══ LOGIN ═══ */
+    .logo-wrapper {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-wrapper svg {
+      width: 52px;
+      height: 52px;
+      color: #ccc;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #f0f0f0;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .version {
+      font-size: 9px;
+      color: #444;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .input-wrapper { position: relative; margin-bottom: 14px; }
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #555;
+      width: 16px;
+      height: 16px;
+    }
+    .input {
+      width: 100%;
+      padding: 14px 14px 14px 42px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: #111;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: center;
+      letter-spacing: 0.12em;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input:focus { border-color: #555; }
+    .input::placeholder { color: #444; letter-spacing: 0.15em; }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: 'Inter', sans-serif;
+      -webkit-appearance: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #2a2a2a;
+      color: #eee;
+      border: 1px solid #333;
+    }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      color: #aaa;
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: #ccc;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 18px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .status-text {
+      font-size: 10px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    /* ═══ PANEL ═══ */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .panel-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .panel-title svg { width: 16px; height: 16px; color: #aaa; }
+    .panel-subtitle {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #555;
+      margin-top: 3px;
+    }
+    .divider {
+      height: 1px;
+      background: #222;
+      margin: 12px 0;
+    }
+
+    .tabs {
+      display: flex;
+      background: #111;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      gap: 1px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px 2px;
+      border: none;
+      background: transparent;
+      color: #555;
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Inter', sans-serif;
+      -webkit-appearance: none;
+      min-width: 0;
+    }
+    .tab.active {
+      background: #222;
+      color: #e0e0e0;
+    }
+    .tab svg { width: 13px; height: 13px; flex-shrink: 0; }
+    @media (min-width: 360px) {
+      .tab { font-size: 10px; padding: 11px 4px; }
+      .tab svg { width: 14px; height: 14px; }
+    }
+
+    .tab-content { display: none; animation: fadeIn 0.25s ease; }
+    .tab-content.active { display: block; }
+
+    .card {
+      background: var(--card-inner);
+      border: 1px solid #222;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .toggle-row:active { background: rgba(255,255,255,0.02); }
+    .toggle-info { flex: 1; min-width: 0; padding-right: 10px; }
+    .toggle-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ddd;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .toggle-sublabel {
+      font-size: 9px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 26px;
+      background: var(--toggle-off);
+      border-radius: 999px;
+      position: relative;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toggle.active {
+      background: var(--toggle-on);
+    }
+    .toggle-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: #eee;
+      border-radius: 50%;
+      transition: all 0.25s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .toggle.active .toggle-knob { left: 21px; }
+
+    .status-dot-small {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--error);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .status-dot-small.active {
+      background: var(--success);
+    }
+    .separator {
+      height: 1px;
+      background: #222;
+      margin: 0 14px;
+    }
+
+    .select-wrapper { padding: 14px; }
+    .select-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #777;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #111;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      outline: none;
+    }
+    .select:focus { border-color: #555; }
+
+    .radio-group { padding: 14px; }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+    .radio-option:active { background: rgba(255,255,255,0.02); }
+    .radio-option.selected {
+      background: rgba(255,255,255,0.03);
+      border-color: #333;
+    }
+    .radio-option input {
+      accent-color: #888;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .radio-option-label { font-size: 12px; font-weight: 600; color: #ddd; }
+    .radio-option-desc { font-size: 9px; color: #666; }
+
+    /* ASM */
+    .asm-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px;
+      border-radius: 8px;
+      background: #111;
+      border: 1px solid #222;
+      color: #666;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 12px;
+      font-family: 'Inter', sans-serif;
+      -webkit-appearance: none;
+    }
+    .asm-toggle:active, .asm-toggle.active {
+      background: #1a1a1a;
+      border-color: #333;
+      color: #bbb;
+    }
+    .asm-toggle svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .asm-section { display: none; animation: fadeIn 0.25s ease; }
+    .asm-section.active { display: block; }
+
+    .asm-card {
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      background: #111;
+      border: 1px solid #222;
+    }
+    .asm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .asm-header:active { background: rgba(255,255,255,0.02); }
+    .asm-title-wrapper { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .asm-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .asm-icon svg { width: 12px; height: 12px; color: #888; }
+    .asm-info { min-width: 0; flex: 1; }
+    .asm-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ccc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .asm-desc {
+      font-size: 8px;
+      color: #555;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .asm-badges { display: flex; align-items: center; gap: 4px; margin-top: 2px; flex-wrap: wrap; }
+    .asm-badge {
+      font-size: 7px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+    .asm-badge.low { color: #4ade80; background: rgba(34,197,94,0.1); }
+    .asm-badge.medium { color: #fbbf24; background: rgba(245,158,11,0.1); }
+    .asm-badge.high { color: #f87171; background: rgba(239,68,68,0.1); }
+    .asm-badge.lang {
+      color: #777;
+      background: rgba(255,255,255,0.05);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .asm-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: 8px; }
+    .asm-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .asm-expand { color: #555; transition: transform 0.25s ease; }
+    .asm-expand.open { transform: rotate(180deg); }
+
+    .asm-body { display: none; padding: 0 10px 10px; }
+    .asm-body.open { display: block; animation: fadeIn 0.2s ease; }
+
+    .asm-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #0c0c0c;
+      border: 1px solid #1a1a1a;
+    }
+    .asm-meta-item {
+      font-size: 8px;
+      color: #888;
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .asm-meta-item.dim { color: #555; }
+    .asm-meta-item svg { width: 8px; height: 8px; }
+    .asm-meta-sep { width: 1px; height: 10px; background: #222; }
+
+    .asm-code-block {
+      border-radius: 6px;
+      background: #0a0a0a;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .asm-code-block.patched { border: 1px solid rgba(34,197,94,0.12); }
+    .asm-code-block.original { border: 1px solid #1a1a1a; }
+
+    .asm-code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .asm-code-header.original-header { background: rgba(239,68,68,0.04); }
+    .asm-code-header.patched-header {
+      background: rgba(34,197,94,0.04);
+      border-bottom-color: rgba(34,197,94,0.08);
+    }
+
+    .asm-code-info { display: flex; align-items: center; gap: 6px; }
+    .asm-code-dots { display: flex; gap: 3px; }
+    .asm-code-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .asm-code-dot.r { background: rgba(239,68,68,0.5); }
+    .asm-code-dot.y { background: rgba(245,158,11,0.5); }
+    .asm-code-dot.g { background: rgba(34,197,94,0.5); }
+    .asm-code-dot.g2 { background: rgba(34,197,94,0.7); }
+    .asm-code-dot.g3 { background: rgba(34,197,94,0.4); }
+    .asm-code-dot.g4 { background: rgba(34,197,94,0.25); }
+
+    .asm-code-label { font-size: 8px; font-weight: 700; letter-spacing: 0.08em; }
+    .asm-code-label.search { color: #f87171; }
+    .asm-code-label.replace { color: #4ade80; }
+    .asm-code-count { font-size: 7px; color: #444; font-family: 'JetBrains Mono', monospace; }
+    .asm-code-count.green { color: rgba(34,197,94,0.5); }
+
+    .asm-copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 6px;
+      border: none;
+      border-radius: 3px;
+      background: transparent;
+      color: #555;
+      font-size: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      -webkit-appearance: none;
+    }
+    .asm-copy-btn:active { background: rgba(255,255,255,0.06); }
+    .asm-copy-btn.copied { color: var(--success); }
+    .asm-copy-btn svg { width: 8px; height: 8px; }
+
+    .asm-code-body {
+      padding: 6px 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .asm-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 2px 3px;
+      border-left: 2px solid transparent;
+      border-radius: 2px;
+      font-size: 9px;
+      line-height: 1.4;
+    }
+    .asm-line.highlight-original {
+      background: rgba(239,68,68,0.05);
+      border-left-color: rgba(239,68,68,0.3);
+    }
+    .asm-line.modified {
+      background: rgba(34,197,94,0.05);
+      border-left-color: #22c55e;
+    }
+    .asm-line-addr {
+      color: #333;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      min-width: 70px;
+      flex-shrink: 0;
+      text-align: right;
+      user-select: none;
+    }
+    .asm-line-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+      background: transparent;
+    }
+    .asm-line-dot.mod { background: #22c55e; }
+    .asm-line-dot.hl { background: rgba(248,113,113,0.5); }
+    .asm-line-instr {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      min-width: 65px;
+      flex-shrink: 0;
+      color: #7dd3fc;
+    }
+    .asm-line-instr.mod { color: #4ade80; }
+    .asm-line-instr.nop { color: rgba(248,113,113,0.5); }
+    .asm-line-ops {
+      font-family: 'JetBrains Mono', monospace;
+      color: #aaa;
+      white-space: nowrap;
+    }
+    .asm-line-ops.mod { color: #86efac; }
+    .asm-line-comment {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      margin-left: auto;
+      white-space: nowrap;
+      color: #444;
+      padding-left: 8px;
+    }
+    .asm-line-comment.mod { color: rgba(34,197,94,0.5); }
+    .asm-line-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #fbbf24;
+      padding: 2px 0;
+      margin-top: 3px;
+    }
+    .asm-line-cmt {
+      font-family: 'JetBrains Mono', monospace;
+      color: #555;
+      font-style: italic;
+      padding: 1px 0;
+    }
+
+    .asm-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding-top: 6px;
+    }
+    .asm-footer svg { width: 8px; height: 8px; color: #666; }
+    .asm-footer span { font-size: 8px; color: #444; }
+
+    /* FPS / Color / Info */
+    .fps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      padding: 14px;
+    }
+    .fps-btn {
+      padding: 12px 8px;
+      border-radius: 8px;
+      border: 1px solid #222;
+      background: #111;
+      color: #666;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: 'Inter', sans-serif;
+      -webkit-appearance: none;
+    }
+    .fps-btn:active { transform: scale(0.98); }
+    .fps-btn.active {
+      background: #1f1f1f;
+      border-color: #444;
+      color: #ddd;
+    }
+    .fps-btn-label { font-size: 14px; font-weight: 900; }
+    .fps-btn-desc { font-size: 8px; opacity: 0.6; margin-top: 2px; }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 14px;
+    }
+    .color-btn {
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      -webkit-appearance: none;
+    }
+    .color-btn:active { transform: scale(0.95); }
+    .color-btn.active { border-color: #fff; }
+    .color-btn .check {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .color-btn.active .check { display: flex; }
+    .color-btn .check svg {
+      width: 16px;
+      height: 16px;
+      color: white;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+    }
+    .color-name {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 7px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-icon svg { width: 14px; height: 14px; color: #888; }
+    .info-content { flex: 1; min-width: 0; }
+    .info-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: #555;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .info-value {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ddd;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .info-value.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+
+    .stats-card {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .stats-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .stats-header svg { width: 14px; height: 14px; color: #888; }
+    .stats-header span { font-size: 12px; font-weight: 700; color: #bbb; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .stats-number { font-size: 18px; font-weight: 900; color: #ccc; }
+    .stats-label { font-size: 8px; font-weight: 700; color: #555; }
+    .stats-footer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #222;
+      text-align: center;
+      font-size: 9px;
+      color: #555;
+    }
+    .stats-footer strong { color: #aaa; }
+    .stats-footer .green { color: var(--success); }
+
+    .status-card {
+      background: rgba(34,197,94,0.04);
+      border: 1px solid rgba(34,197,94,0.12);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .status-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .status-icons svg { width: 16px; height: 16px; color: var(--success); }
+    .status-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--success);
+      margin-bottom: 3px;
+    }
+    .status-subtitle {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(34,197,94,0.5);
+    }
+
+    .full-code-wrapper {
+      background: #0a0a0a;
+      border: 1px solid #222;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .full-code-wrapper.active { display: block; animation: fadeIn 0.25s ease; }
+    .full-code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .full-code-title { font-size: 9px; font-weight: 700; color: #888; }
+    .full-code-pre {
+      padding: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      color: #666;
+      max-height: 260px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .footer { text-align: center; padding-top: 6px; }
+    .footer-text { font-size: 9px; color: #444; }
+    .footer-copy { font-size: 8px; color: #333; margin-top: 3px; }
+
+    .toast-container {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      pointer-events: none;
+      width: 90%;
+      max-width: 320px;
+    }
+    .toast {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.25s ease;
+      pointer-events: auto;
+      font-family: 'Inter', sans-serif;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { color: var(--success); border-color: rgba(34,197,94,0.3); }
+    .toast.error { color: var(--error); border-color: rgba(239,68,68,0.3); }
+    .toast.warning { color: var(--warning); border-color: rgba(245,158,11,0.3); }
+    .toast.info { color: #aaa; border-color: #333; }
+
+    .progress-wrapper {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .progress-wrapper.active { display: block; animation: fadeIn 0.25s ease; }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .progress-label { font-size: 10px; font-weight: 700; color: #aaa; }
+    .progress-value {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #888;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 5px;
+      background: #1a1a1a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #555;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .btn-small {
+      padding: 12px 10px;
+      border: none;
+      border-radius: 8px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      color: #aaa;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: 'Inter', sans-serif;
+      -webkit-appearance: none;
+    }
+    .btn-small:active {
+      transform: scale(0.98);
+      background: #222;
+    }
+    .btn-small svg { width: 12px; height: 12px; }
+
+    .btn-danger {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.15);
+      color: #f87171;
+    }
+    .btn-outline {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      color: #aaa;
+    }
+
+    .hex-badge {
+      font-size: 7px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: rgba(245,158,11,0.12);
+      color: #fbbf24;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ═══ LOGIN ═══ -->
+    <div class="container" id="loginScreen">
+      <div class="content">
+        <div class="logo-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h1>CHZ XITER</h1>
+        <p class="subtitle">Acesso seguro por chave</p>
+        <p class="version">v6.2 • HEAD ONLY • STABLE</p>
+        <div class="input-wrapper">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <input type="text" class="input" id="keyInput" placeholder="XXXX-XXXX-XXXX" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <button class="btn btn-primary" id="loginBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+          ENTRAR
+        </button>
+        <button class="btn btn-secondary" onclick="window.open('https://discord.gg/9jEQEHuk','_blank')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          DISCORD OFICIAL
+        </button>
+        <div class="status">
+          <div class="status-dot"></div>
+          <span class="status-text">Sistema protegido • Online</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MAIN PANEL ═══ -->
+    <div class="container panel" id="mainPanel">
+      <div class="content" style="max-height:calc(88vh - var(--safe-top) - var(--safe-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div class="panel-header">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            CHZ XITER
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <p class="panel-subtitle">v6.2 • HEAD ONLY • ANTI-BAN PRO</p>
+        </div>
+        <div class="divider"></div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="aimbot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            Aimbot
+          </button>
+          <button class="tab" data-tab="extra">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+            Extra
+          </button>
+          <button class="tab" data-tab="optimize">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            Otimizar
+          </button>
+          <button class="tab" data-tab="config">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2m0 18v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M1 12h2m18 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+            Config
+          </button>
+          <button class="tab" data-tab="info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+            Info
+          </button>
+        </div>
+
+        <!-- TAB: AIMBOT -->
+        <div class="tab-content active" id="tab-aimbot">
+          <div class="card">
+            <div class="toggle-row" onclick="toggleSwitch('auxilio')">
+              <div class="toggle-info">
+                <div class="toggle-label">Ativar Auxílio <div class="status-dot-small active" id="auxilio-dot"></div></div>
+                <div class="toggle-sublabel">Sistema de auxílio de mira principal</div>
+              </div>
+              <div class="toggle active" id="auxilio-toggle"><div class="toggle-knob"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="select-wrapper">
+              <div class="select-label">TIPO DE AUXÍLIO</div>
+              <select class="select" id="bone-select">
+                <option value="cabeca">🎯 Auxílio Cabeça (HEAD ONLY)</option>
+                <option value="pescoco">🔫 Auxílio Pescoço</option>
+                <option value="peito">💥 Auxílio Peito</option>
+                <option value="recoil">🔧 Auxílio Recoil</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="radio-group">
+              <div class="select-label">TRIGGER MODE</div>
+              <label class="radio-option" onclick="selectTrigger('atirar')">
+                <input type="radio" name="trigger" value="atirar">
+                <div>
+                  <div class="radio-option-label">Ao Atirar</div>
+                  <div class="radio-option-desc">Preciso — ativa ao disparar</div>
+                </div>
+              </label>
+              <label class="radio-option selected" onclick="selectTrigger('olhar')">
+                <input type="radio" name="trigger" value="olhar" checked>
+                <div>
+                  <div class="radio-option-label">Ao Olhar / Mirar</div>
+                  <div class="radio-option-desc">Suave — ativa ao mirar</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button class="asm-toggle" id="asm-toggle-btn" onclick="toggleAsmSection()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            MOSTRAR CÓDIGOS ASM
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+
+          <div class="asm-section" id="asm-section">
+            <p style="font-size:9px;color:#555;font-weight:700;letter-spacing:0.08em;margin-bottom:6px;">ENGINE PATTERNS v6.2 — ARM Assembly</p>
+            <div id="asm-cards-container"></div>
+
+            <div style="background:rgba(34,197,94,0.04);border:1px solid rgba(34,197,94,0.1);border-radius:8px;padding:10px;margin-top:10px;">
+              <p style="font-size:9px;font-weight:700;color:#4ade80;margin-bottom:6px;">🛡️ ANTI-BAN SYSTEM v6.2</p>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <div style="display:flex;align-items:center;gap:5px;"><div style="width:5px;height:5px;border-radius:50%;background:#4ade80;"></div><span style="font-size:8px;color:#666;font-family:'JetBrains Mono',monospace;">TELEMETRY_BYPASS — RET #0x00</span></div>
+                <div style="display:flex;align-items:center;gap:5px;"><div style="width:5px;height:5px;border-radius:50%;background:#4ade80;"></div><span style="font-size:8px;color:#666;font-family:'JetBrains Mono',monospace;">CHECKSUM_SPOOF — CMP #0x01, BEQ</span></div>
+                <div style="display:flex;align-items:center;gap:5px;"><div style="width:5px;height:5px;border-radius:50%;background:#4ade80;"></div><span style="font-size:8px;color:#666;font-family:'JetBrains Mono',monospace;">MEMORY_GUARD — VSTR.F32 #1.0</span></div>
+                <div style="display:flex;align-items:center;gap:5px;"><div style="width:5px;height:5px;border-radius:50%;background:#4ade80;"></div><span style="font-size:8px;color:#666;font-family:'JetBrains Mono',monospace;">INPUT_HUMANIZE — DELAY 25~65ms</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-wrapper" id="progress">
+            <div class="progress-header">
+              <span class="progress-label">Injetando Engine...</span>
+              <span class="progress-value" id="progress-value">0%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+          </div>
+
+          <button class="btn btn-primary" id="activateBtn" onclick="toggleActivate()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            ATIVAR HEADTRICK v6.2
+          </button>
+          <button class="btn btn-primary" style="background:#1a1a1a;" onclick="openFF()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            ABRIR FREE FIRE + INJETAR
+          </button>
+          <div class="btn-grid">
+            <button class="btn-small" onclick="showToast('✅ DNS Android OK','success')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              DNS ANDROID
+            </button>
+            <button class="btn-small" onclick="showToast('✅ DNS iPhone OK','success')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              DNS IPHONE
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB: EXTRA -->
+        <div class="tab-content" id="tab-extra">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+              <span style="font-size:14px;font-weight:800;color:#eee;">Funções Extras</span>
+            </div>
+            <span style="font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;background:#1a1a1a;color:#888;" id="extra-count">5/5 ativos</span>
+          </div>
+          <div class="card">
+            <div class="toggle-row" onclick="toggleExtra('antipinadeira')">
+              <div class="toggle-info">
+                <div class="toggle-label">Anti Pinadeira</div>
+                <div class="toggle-sublabel">Remove travamentos</div>
+              </div>
+              <div class="toggle active" id="antipinadeira-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleExtra('antitremedeira')">
+              <div class="toggle-info">
+                <div class="toggle-label">Anti Tremedeira</div>
+                <div class="toggle-sublabel">Estabiliza a mira</div>
+              </div>
+              <div class="toggle active" id="antitremedeira-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleExtra('fixarcabeca')">
+              <div class="toggle-info">
+                <div class="toggle-label">Fixar Cabeça (Kalman)</div>
+                <div class="toggle-sublabel">Suavização avançada</div>
+              </div>
+              <div class="toggle active" id="fixarcabeca-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleExtra('autoheadshot')">
+              <div class="toggle-info">
+                <div class="toggle-label">Auto Headshot <span class="hex-badge">BETA</span></div>
+                <div class="toggle-sublabel">Modo experimental</div>
+              </div>
+              <div class="toggle active" id="autoheadshot-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleExtra('norecoil')">
+              <div class="toggle-info">
+                <div class="toggle-label">No Recoil Dinâmico</div>
+                <div class="toggle-sublabel">Remove recuo</div>
+              </div>
+              <div class="toggle active" id="norecoil-toggle"><div class="toggle-knob"></div></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="activateExtras()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            ATIVAR EXTRAS (5)
+          </button>
+        </div>
+
+        <!-- TAB: OPTIMIZE -->
+        <div class="tab-content" id="tab-optimize">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+              <span style="font-size:14px;font-weight:800;color:#eee;">Otimização</span>
+            </div>
+            <span style="font-size:10px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,0.08);color:#4ade80;">Zero Lag</span>
+          </div>
+          <div class="card">
+            <div class="toggle-row" onclick="toggleOpt('cache')">
+              <div class="toggle-info">
+                <div class="toggle-label">Limpar Cache</div>
+                <div class="toggle-sublabel">Remove temporários</div>
+              </div>
+              <div class="toggle active" id="cache-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleOpt('background')">
+              <div class="toggle-info">
+                <div class="toggle-label">Fechar Background</div>
+                <div class="toggle-sublabel">Fecha apps</div>
+              </div>
+              <div class="toggle active" id="background-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleOpt('ram')">
+              <div class="toggle-info">
+                <div class="toggle-label">Boost RAM</div>
+                <div class="toggle-sublabel">Libera memória</div>
+              </div>
+              <div class="toggle active" id="ram-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleOpt('battery')">
+              <div class="toggle-info">
+                <div class="toggle-label">Bateria + Perf</div>
+                <div class="toggle-sublabel">Equilíbrio</div>
+              </div>
+              <div class="toggle active" id="battery-toggle"><div class="toggle-knob"></div></div>
+            </div>
+            <div class="separator"></div>
+            <div class="toggle-row" onclick="toggleOpt('network')">
+              <div class="toggle-info">
+                <div class="toggle-label">Reduzir Lag</div>
+                <div class="toggle-sublabel">Otimiza rede</div>
+              </div>
+              <div class="toggle active" id="network-toggle"><div class="toggle-knob"></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="select-wrapper">
+              <div class="select-label">TARGET FPS</div>
+            </div>
+            <div class="fps-grid">
+              <button class="fps-btn" data-fps="60" onclick="selectFPS('60')"><div class="fps-btn-label">60</div><div class="fps-btn-desc">Estável</div></button>
+              <button class="fps-btn active" data-fps="90" onclick="selectFPS('90')"><div class="fps-btn-label">90</div><div class="fps-btn-desc">Balanceado</div></button>
+              <button class="fps-btn" data-fps="120" onclick="selectFPS('120')"><div class="fps-btn-label">120</div><div class="fps-btn-desc">Máximo</div></button>
+              <button class="fps-btn" data-fps="144" onclick="selectFPS('144')"><div class="fps-btn-label">144</div><div class="fps-btn-desc">Extremo</div></button>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="applyOptimization()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+            APLICAR OTIMIZAÇÃO
+          </button>
+        </div>
+
+        <!-- TAB: CONFIG -->
+        <div class="tab-content" id="tab-config">
+          <div class="card">
+            <div style="padding:14px;">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:14px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.12A1.64 1.64 0 0 1 14.44 16.4h2c3.05 0 5.55-2.5 5.55-5.56C22 6 17.46 2 12 2z"/></svg>
+                <span style="font-size:12px;font-weight:700;color:#ddd;">Cor do Painel</span>
+              </div>
+              <div class="color-grid">
+                <button class="color-btn active" style="background:#2a2a2a;" data-color="#2a2a2a" onclick="selectColor('#2a2a2a')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Cinza</span></button>
+                <button class="color-btn" style="background:#3d3d3d;" data-color="#3d3d3d" onclick="selectColor('#3d3d3d')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Chumbo</span></button>
+                <button class="color-btn" style="background:#1a1a1a;" data-color="#1a1a1a" onclick="selectColor('#1a1a1a')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Preto</span></button>
+                <button class="color-btn" style="background:#ff5722;" data-color="#ff5722" onclick="selectColor('#ff5722')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Laranja</span></button>
+                <button class="color-btn" style="background:#2196f3;" data-color="#2196f3" onclick="selectColor('#2196f3')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Azul</span></button>
+                <button class="color-btn" style="background:#4caf50;" data-color="#4caf50" onclick="selectColor('#4caf50')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Verde</span></button>
+                <button class="color-btn" style="background:#e91e63;" data-color="#e91e63" onclick="selectColor('#e91e63')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Rosa</span></button>
+                <button class="color-btn" style="background:#00bcd4;" data-color="#00bcd4" onclick="selectColor('#00bcd4')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Cyan</span></button>
+                <button class="color-btn" style="background:#ff9800;" data-color="#ff9800" onclick="selectColor('#ff9800')"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="color-name">Âmbar</span></button>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="saveConfig()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            SALVAR CONFIG
+          </button>
+          <button class="btn btn-outline" style="width:100%;margin-bottom:10px;" onclick="loadConfig()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            CARREGAR CONFIG
+          </button>
+          <button class="btn btn-danger" style="width:100%;" onclick="resetConfig()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            RESETAR TUDO
+          </button>
+        </div>
+
+        <!-- TAB: INFO -->
+        <div class="tab-content" id="tab-info">
+          <div class="card">
+            <div class="info-row">
+              <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+              <div class="info-content">
+                <div class="info-label">Dispositivo</div>
+                <div class="info-value" id="info-device">—</div>
+              </div>
+            </div>
+            <div class="separator"></div>
+            <div class="info-row">
+              <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+              <div class="info-content">
+                <div class="info-label">Key</div>
+                <div class="info-value" id="info-key">—</div>
+              </div>
+            </div>
+            <div class="separator"></div>
+            <div class="info-row">
+              <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10v4m0 4h.01M5.93 18.5a9 9 0 1 1 12.14 0"/></svg></div>
+              <div class="info-content">
+                <div class="info-label">ID</div>
+                <div class="info-value mono" id="info-id">—</div>
+              </div>
+            </div>
+            <div class="separator"></div>
+            <div class="info-row">
+              <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="info-content">
+                <div class="info-label">Horário</div>
+                <div class="info-value" id="info-time">—</div>
+              </div>
+            </div>
+            <div class="separator"></div>
+            <div class="info-row">
+              <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></div>
+              <div class="info-content">
+                <div class="info-label">Engine</div>
+                <div class="info-value mono">CHZ-XITER-v6.2-STABLE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-card">
+            <div class="stats-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>Engine Stats</span>
+            </div>
+            <div class="stats-grid">
+              <div><div class="stats-number">5</div><div class="stats-label">AIMBOT</div></div>
+              <div><div class="stats-number">5</div><div class="stats-label">EXTRAS</div></div>
+              <div><div class="stats-number">5</div><div class="stats-label">OPTIMIZE</div></div>
+            </div>
+            <div class="stats-footer"><strong>15</strong> patterns • <strong class="green">4</strong> anti-ban</div>
+          </div>
+
+          <button class="asm-toggle" onclick="toggleFullCode()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            VER ENGINE (ASM)
+          </button>
+          <div class="full-code-wrapper" id="full-code">
+            <div class="full-code-header">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="asm-code-dots">
+                  <div class="asm-code-dot r"></div>
+                  <div class="asm-code-dot y"></div>
+                  <div class="asm-code-dot g"></div>
+                </div>
+                <span class="full-code-title">ENGINE v6.2 — ARM</span>
+              </div>
+              <button class="asm-copy-btn" onclick="copyFullCode()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                COPIAR
+              </button>
+            </div>
+            <pre class="full-code-pre" id="full-code-content"></pre>
+          </div>
+
+          <div class="status-card">
+            <div class="status-icons">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="status-title">Sistema Online • HEAD ONLY</div>
+            <div class="status-subtitle">Anti-Ban Pro • v6.2 Stable</div>
+          </div>
+
+          <div class="footer">
+            <p class="footer-text">Teste no treino • Use com moderação</p>
+            <p class="footer-copy">CHZ XITER v6.2 © 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container"><div class="toast" id="toast"></div></div>
+
+  <script>
+    // ═══ ASM CODE DATA (mantido integralmente) ═══
+    const asmPatterns = [
+      {
+        id:'head', name:'HEADTRICK ULTRA v6.2', desc:'Hitbox balanceado — sem oscilação',
+        lang:'ARM ASM', risk:'low', module:'libunity.so', offset:'0x7F3A0100', version:'OB52-STABLE',
+        original:[
+          {t:'c',v:'; ═══ bone_Head hitbox — ORIGINAL ═══'},
+          {t:'l',v:'_bone_Head_calc:'},
+          {t:'i',a:'0x7F3A0100',i:'PUSH',o:'{R4-R11, LR}',c:'save context'},
+          {t:'i',a:'0x7F3A0104',i:'LDR',o:'R0, =0x48656164',c:'bone_id "Head"'},
+          {t:'i',a:'0x7F3A0108',i:'BL',o:'_get_bone_ptr',c:'get bone pointer'},
+          {t:'i',a:'0x7F3A010C',i:'LDR',o:'R1, [R0, #0x14]',c:'hitbox_scale_ptr'},
+          {t:'i',a:'0x7F3A0110',i:'VLDR',o:'S0, [R1, #0x00]',c:'load scale_x',hl:1},
+          {t:'i',a:'0x7F3A0114',i:'VLDR',o:'S1, [R1, #0x04]',c:'load scale_y',hl:1},
+          {t:'i',a:'0x7F3A0118',i:'VLDR',o:'S2, [R1, #0x08]',c:'load scale_z',hl:1},
+          {t:'i',a:'0x7F3A011C',i:'VMOV',o:'S3, #1.0',c:'default multiplier'},
+          {t:'i',a:'0x7F3A0120',i:'VMUL.F32',o:'S0, S0, S3',c:'apply multiplier'},
+          {t:'i',a:'0x7F3A0124',i:'VMUL.F32',o:'S1, S1, S3',c:'apply multiplier'},
+          {t:'i',a:'0x7F3A0128',i:'VSTR',o:'S0, [R1, #0x00]',c:'store scale_x'},
+          {t:'i',a:'0x7F3A012C',i:'VSTR',o:'S1, [R1, #0x04]',c:'store scale_y'},
+          {t:'i',a:'0x7F3A0130',i:'POP',o:'{R4-R11, PC}',c:'return'},
+        ],
+        patched:[
+          {t:'c',v:'; ═══ bone_Head hitbox — PATCHED v6.2 ═══'},
+          {t:'c',v:'; Hitbox expandido 18% — balanceado perto/longe'},
+          {t:'l',v:'_bone_Head_calc:'},
+          {t:'i',a:'0x7F3A0100',i:'PUSH',o:'{R4-R11, LR}',c:'save context'},
+          {t:'i',a:'0x7F3A0104',i:'LDR',o:'R0, =0x48656164',c:'bone_id "Head"'},
+          {t:'i',a:'0x7F3A0108',i:'BL',o:'_get_bone_ptr',c:'get bone pointer'},
+          {t:'i',a:'0x7F3A010C',i:'LDR',o:'R1, [R0, #0x14]',c:'hitbox_scale_ptr'},
+          {t:'i',a:'0x7F3A0110',i:'VMOV',o:'S0, #1.18',c:'★ scale_x +18%',hl:1,mod:1},
+          {t:'i',a:'0x7F3A0114',i:'VMOV',o:'S1, #1.18',c:'★ scale_y +18%',hl:1,mod:1},
+          {t:'i',a:'0x7F3A0118',i:'VMOV',o:'S2, #1.12',c:'★ scale_z +12%',hl:1,mod:1},
+          {t:'i',a:'0x7F3A011C',i:'VSTR',o:'S0, [R1, #0x00]',c:'write scale_x'},
+          {t:'i',a:'0x7F3A0120',i:'VSTR',o:'S1, [R1, #0x04]',c:'write scale_y'},
+          {t:'i',a:'0x7F3A0124',i:'VSTR',o:'S2, [R1, #0x08]',c:'write scale_z'},
+          {t:'i',a:'0x7F3A0128',i:'DMB',o:'SY',c:'memory barrier'},
+          {t:'i',a:'0x7F3A012C',i:'POP',o:'{R4-R11, PC}',c:'return'},
+        ]
+      },
+      {
+        id:'aimassist', name:'AIM ASSIST SMOOTH v6.2', desc:'Assistência suave — anti-detecção',
+        lang:'ARM ASM', risk:'low', module:'libil2cpp.so', offset:'0x7F5C2200', version:'OB52-STABLE',
+        original:[
+          {t:'c',v:'; ═══ aim_assist calculation — ORIGINAL ═══'},
+          {t:'l',v:'_aim_assist_calc:'},
+          {t:'i',a:'0x7F5C2200',i:'PUSH',o:'{R4-R7, LR}',c:'save regs'},
+          {t:'i',a:'0x7F5C2204',i:'VLDR',o:'S0, [R0, #0x20]',c:'target_angle_x'},
+          {t:'i',a:'0x7F5C2208',i:'VLDR',o:'S1, [R0, #0x24]',c:'target_angle_y'},
+          {t:'i',a:'0x7F5C220C',i:'VLDR',o:'S2, [R1, #0x00]',c:'current_angle_x'},
+          {t:'i',a:'0x7F5C2210',i:'VLDR',o:'S3, [R1, #0x04]',c:'current_angle_y'},
+          {t:'i',a:'0x7F5C2214',i:'VSUB.F32',o:'S4, S0, S2',c:'delta_x',hl:1},
+          {t:'i',a:'0x7F5C2218',i:'VSUB.F32',o:'S5, S1, S3',c:'delta_y',hl:1},
+          {t:'i',a:'0x7F5C221C',i:'VMOV',o:'S6, #0.0',c:'no assist'},
+          {t:'i',a:'0x7F5C2220',i:'VMUL.F32',o:'S4, S4, S6',c:'apply (zero)'},
+          {t:'i',a:'0x7F5C2224',i:'VMUL.F32',o:'S5, S5, S6',c:'apply (zero)'},
+          {t:'i',a:'0x7F5C2228',i:'POP',o:'{R4-R7, PC}',c:'return'},
+        ],
+        patched:[
+          {t:'c',v:'; ═══ aim_assist — PATCHED v6.2 ═══'},
+          {t:'c',v:'; Smooth factor 0.35 — humanizado'},
+          {t:'l',v:'_aim_assist_calc:'},
+          {t:'i',a:'0x7F5C2200',i:'PUSH',o:'{R4-R7, LR}',c:'save regs'},
+          {t:'i',a:'0x7F5C2204',i:'VLDR',o:'S0, [R0, #0x20]',c:'target_angle_x'},
+          {t:'i',a:'0x7F5C2208',i:'VLDR',o:'S1, [R0, #0x24]',c:'target_angle_y'},
+          {t:'i',a:'0x7F5C220C',i:'VLDR',o:'S2, [R1, #0x00]',c:'current_angle_x'},
+          {t:'i',a:'0x7F5C2210',i:'VLDR',o:'S3, [R1, #0x04]',c:'current_angle_y'},
+          {t:'i',a:'0x7F5C2214',i:'VSUB.F32',o:'S4, S0, S2',c:'delta_x'},
+          {t:'i',a:'0x7F5C2218',i:'VSUB.F32',o:'S5, S1, S3',c:'delta_y'},
+          {t:'i',a:'0x7F5C221C',i:'VMOV',o:'S6, #0.35',c:'★ smooth 35%',hl:1,mod:1},
+          {t:'i',a:'0x7F5C2220',i:'VMUL.F32',o:'S4, S4, S6',c:'★ apply smooth',hl:1,mod:1},
+          {t:'i',a:'0x7F5C2224',i:'VMUL.F32',o:'S5, S5, S6',c:'★ apply smooth',hl:1,mod:1},
+          {t:'i',a:'0x7F5C2228',i:'VADD.F32',o:'S2, S2, S4',c:'new angle_x'},
+          {t:'i',a:'0x7F5C222C',i:'VADD.F32',o:'S3, S3, S5',c:'new angle_y'},
+          {t:'i',a:'0x7F5C2230',i:'VSTR',o:'S2, [R1, #0x00]',c:'write angle_x'},
+          {t:'i',a:'0x7F5C2234',i:'VSTR',o:'S3, [R1, #0x04]',c:'write angle_y'},
+          {t:'i',a:'0x7F5C2238',i:'POP',o:'{R4-R7, PC}',c:'return'},
+        ]
+      },
+      {
+        id:'norecoil', name:'NO RECOIL BALANCED v6.2', desc:'Redução 85% — não 100% (anti-ban)',
+        lang:'ARM ASM', risk:'low', module:'libunity.so', offset:'0x7F8B4400', version:'OB52-STABLE',
+        original:[
+          {t:'c',v:'; ═══ weapon_recoil — ORIGINAL ═══'},
+          {t:'l',v:'_weapon_recoil_apply:'},
+          {t:'i',a:'0x7F8B4400',i:'PUSH',o:'{R4-R8, LR}',c:'save context'},
+          {t:'i',a:'0x7F8B4404',i:'VLDR',o:'S0, [R0, #0x10]',c:'recoil_x'},
+          {t:'i',a:'0x7F8B4408',i:'VLDR',o:'S1, [R0, #0x14]',c:'recoil_y'},
+          {t:'i',a:'0x7F8B440C',i:'VLDR',o:'S2, [R0, #0x18]',c:'fire_rate_mult'},
+          {t:'i',a:'0x7F8B4410',i:'VMUL.F32',o:'S0, S0, S2',c:'apply rate',hl:1},
+          {t:'i',a:'0x7F8B4414',i:'VMUL.F32',o:'S1, S1, S2',c:'apply rate',hl:1},
+          {t:'i',a:'0x7F8B4418',i:'VLDR',o:'S3, [R1, #0x40]',c:'cam_offset_x'},
+          {t:'i',a:'0x7F8B441C',i:'VLDR',o:'S4, [R1, #0x44]',c:'cam_offset_y'},
+          {t:'i',a:'0x7F8B4420',i:'VADD.F32',o:'S3, S3, S0',c:'add recoil_x'},
+          {t:'i',a:'0x7F8B4424',i:'VADD.F32',o:'S4, S4, S1',c:'add recoil_y'},
+          {t:'i',a:'0x7F8B4428',i:'VSTR',o:'S3, [R1, #0x40]',c:'store offset_x'},
+          {t:'i',a:'0x7F8B442C',i:'VSTR',o:'S4, [R1, #0x44]',c:'store offset_y'},
+          {t:'i',a:'0x7F8B4430',i:'POP',o:'{R4-R8, PC}',c:'return'},
+        ],
+        patched:[
+          {t:'c',v:'; ═══ weapon_recoil — PATCHED v6.2 ═══'},
+          {t:'c',v:'; Redução 85% — mantém 15% para parecer natural'},
+          {t:'l',v:'_weapon_recoil_apply:'},
+          {t:'i',a:'0x7F8B4400',i:'PUSH',o:'{R4-R8, LR}',c:'save context'},
+          {t:'i',a:'0x7F8B4404',i:'VLDR',o:'S0, [R0, #0x10]',c:'recoil_x'},
+          {t:'i',a:'0x7F8B4408',i:'VLDR',o:'S1, [R0, #0x14]',c:'recoil_y'},
+          {t:'i',a:'0x7F8B440C',i:'VMOV',o:'S2, #0.15',c:'★ keep 15%',hl:1,mod:1},
+          {t:'i',a:'0x7F8B4410',i:'VMUL.F32',o:'S0, S0, S2',c:'★ reduce 85%',hl:1,mod:1},
+          {t:'i',a:'0x7F8B4414',i:'VMUL.F32',o:'S1, S1, S2',c:'★ reduce 85%',hl:1,mod:1},
+          {t:'i',a:'0x7F8B4418',i:'VLDR',o:'S3, [R1, #0x40]',c:'cam_offset_x'},
+          {t:'i',a:'0x7F8B441C',i:'VLDR',o:'S4, [R1, #0x44]',c:'cam_offset_y'},
+          {t:'i',a:'0x7F8B4420',i:'VADD.F32',o:'S3, S3, S0',c:'add reduced_x'},
+          {t:'i',a:'0x7F8B4424',i:'VADD.F32',o:'S4, S4, S1',c:'add reduced_y'},
+          {t:'i',a:'0x7F8B4428',i:'VSTR',o:'S3, [R1, #0x40]',c:'store offset_x'},
+          {t:'i',a:'0x7F8B442C',i:'VSTR',o:'S4, [R1, #0x44]',c:'store offset_y'},
+          {t:'i',a:'0x7F8B4430',i:'POP',o:'{R4-R8, PC}',c:'return'},
+        ]
+      },
+      {
+        id:'spread', name:'SPREAD REDUCE v6.2', desc:'Redução de dispersão 70%',
+        lang:'ARM ASM', risk:'low', module:'libil2cpp.so', offset:'0x7F9A1000', version:'OB52-STABLE',
+        original:[
+          {t:'c',v:'; ═══ bullet_spread — ORIGINAL ═══'},
+          {t:'l',v:'_bullet_spread_calc:'},
+          {t:'i',a:'0x7F9A1000',i:'PUSH',o:'{R4-R6, LR}',c:'save regs'},
+          {t:'i',a:'0x7F9A1004',i:'VLDR',o:'S0, [R0, #0x08]',c:'base_spread'},
+          {t:'i',a:'0x7F9A1008',i:'VLDR',o:'S1, [R0, #0x0C]',c:'move_penalty'},
+          {t:'i',a:'0x7F9A100C',i:'VLDR',o:'S2, [R0, #0x10]',c:'fire_penalty'},
+          {t:'i',a:'0x7F9A1010',i:'VADD.F32',o:'S0, S0, S1',c:'add move',hl:1},
+          {t:'i',a:'0x7F9A1014',i:'VADD.F32',o:'S0, S0, S2',c:'add fire',hl:1},
+          {t:'i',a:'0x7F9A1018',i:'VSTR',o:'S0, [R1, #0x00]',c:'final spread'},
+          {t:'i',a:'0x7F9A101C',i:'POP',o:'{R4-R6, PC}',c:'return'},
+        ],
+        patched:[
+          {t:'c',v:'; ═══ bullet_spread — PATCHED v6.2 ═══'},
+          {t:'c',v:'; Reduz spread 70% — mantém alguma variação'},
+          {t:'l',v:'_bullet_spread_calc:'},
+          {t:'i',a:'0x7F9A1000',i:'PUSH',o:'{R4-R6, LR}',c:'save regs'},
+          {t:'i',a:'0x7F9A1004',i:'VLDR',o:'S0, [R0, #0x08]',c:'base_spread'},
+          {t:'i',a:'0x7F9A1008',i:'VMOV',o:'S1, #0.30',c:'★ keep 30%',hl:1,mod:1},
+          {t:'i',a:'0x7F9A100C',i:'VMUL.F32',o:'S0, S0, S1',c:'★ reduce 70%',hl:1,mod:1},
+          {t:'i',a:'0x7F9A1010',i:'VMOV',o:'S2, #0.0',c:'★ no move pen',mod:1},
+          {t:'i',a:'0x7F9A1014',i:'VMOV',o:'S3, #0.0',c:'★ no fire pen',mod:1},
+          {t:'i',a:'0x7F9A1018',i:'VSTR',o:'S0, [R1, #0x00]',c:'final spread'},
+          {t:'i',a:'0x7F9A101C',i:'POP',o:'{R4-R6, PC}',c:'return'},
+        ]
+      },
+      {
+        id:'shake', name:'ANTI-SHAKE KALMAN v6.2', desc:'Estabilização de mira avançada',
+        lang:'ARM ASM', risk:'low', module:'libmain.so', offset:'0x7FA10800', version:'OB52-STABLE',
+        original:[
+          {t:'c',v:'; ═══ camera_shake filter — ORIGINAL ═══'},
+          {t:'l',v:'_kalman_filter:'},
+          {t:'i',a:'0x7FA10800',i:'VPUSH',o:'{D8-D15}',c:'save FP regs'},
+          {t:'i',a:'0x7FA10804',i:'VLDR',o:'S8, [R0, #0x80]',c:'kalman_gain'},
+          {t:'i',a:'0x7FA10808',i:'VLDR',o:'S9, [R0, #0x84]',c:'noise_cov'},
+          {t:'i',a:'0x7FA1080C',i:'VLDR',o:'S10, [R0, #0x88]',c:'measurement'},
+          {t:'i',a:'0x7FA10810',i:'VMUL.F32',o:'S11, S8, S9',c:'gain * noise',hl:1},
+          {t:'i',a:'0x7FA10814',i:'VADD.F32',o:'S12, S10, S11',c:'add noise',hl:1},
+          {t:'i',a:'0x7FA10818',i:'VSTR',o:'S12, [R1, #0x00]',c:'write output'},
+          {t:'i',a:'0x7FA1081C',i:'VPOP',o:'{D8-D15}',c:'restore FP'},
+          {t:'i',a:'0x7FA10820',i:'BX',o:'LR',c:'return'},
+        ],
+        patched:[
+          {t:'c',v:'; ═══ camera_shake — PATCHED v6.2 ═══'},
+          {t:'c',v:'; Filtra 95% do shake — suavização máxima'},
+          {t:'l',v:'_kalman_filter:'},
+          {t:'i',a:'0x7FA10800',i:'VPUSH',o:'{D8-D15}',c:'save FP regs'},
+          {t:'i',a:'0x7FA10804',i:'VMOV',o:'S8, #0.05',c:'★ gain 5% only',hl:1,mod:1},
+          {t:'i',a:'0x7FA10808',i:'VMOV',o:'S9, #0.02',c:'★ min noise',hl:1,mod:1},
+          {t:'i',a:'0x7FA1080C',i:'VLDR',o:'S10, [R0, #0x88]',c:'measurement'},
+          {t:'i',a:'0x7FA10810',i:'VMUL.F32',o:'S11, S10, S8',c:'★ dampen 95%',hl:1,mod:1},
+          {t:'i',a:'0x7FA10814',i:'VMUL.F32',o:'S12, S11, S9',c:'★ smooth'},
+          {t:'i',a:'0x7FA10818',i:'VSTR',o:'S12, [R1, #0x00]',c:'write stable'},
+          {t:'i',a:'0x7FA1081C',i:'VPOP',o:'{D8-D15}',c:'restore FP'},
+          {t:'i',a:'0x7FA10820',i:'BX',o:'LR',c:'return'},
+        ]
+      },
+    ];
+
+    function renderAsmLine(ln, isP) {
+      if (ln.t === 'c') return `<div class="asm-line"><span class="asm-line-addr"></span><span class="asm-line-dot"></span><span class="asm-line-cmt">${ln.v}</span></div>`;
+      if (ln.t === 'l') return `<div class="asm-line" style="margin-top:2px"><span class="asm-line-addr"></span><span class="asm-line-dot"></span><span class="asm-line-label">${ln.v}</span></div>`;
+      const iM = ln.mod && isP, iH = ln.hl;
+      const lC = iM ? 'asm-line modified' : (iH && !isP ? 'asm-line highlight-original' : 'asm-line');
+      const dC = iM ? 'asm-line-dot mod' : (iH && !isP ? 'asm-line-dot hl' : 'asm-line-dot');
+      const iC = iM ? 'asm-line-instr mod' : (ln.i === 'NOP' ? 'asm-line-instr nop' : 'asm-line-instr');
+      const oC = iM ? 'asm-line-ops mod' : 'asm-line-ops';
+      const cC = iM ? 'asm-line-comment mod' : 'asm-line-comment';
+      return `<div class="${lC}"><span class="asm-line-addr">${ln.a||''}</span><span class="${dC}"></span><span class="${iC}">${ln.i}</span><span class="${oC}">${ln.o||''}</span>${ln.c?`<span class="${cC}">; ${ln.c}</span>`:''}</div>`;
+    }
+
+    function renderAsmCards() {
+      const c = document.getElementById('asm-cards-container');
+      let h = '';
+      asmPatterns.forEach(p => {
+        const oC = p.original.filter(l=>l.t==='i').length;
+        const mC = p.patched.filter(l=>l.mod).length;
+        h += `<div class="asm-card" id="asm-${p.id}">
+          <div class="asm-header" onclick="toggleAsmCard('${p.id}')">
+            <div class="asm-title-wrapper">
+              <div class="asm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <div class="asm-info">
+                <div class="asm-name">${p.name}</div>
+                <div class="asm-desc">${p.desc}</div>
+                <div class="asm-badges"><span class="asm-badge ${p.risk}">${p.risk.toUpperCase()}</span><span class="asm-badge lang">${p.lang}</span></div>
+              </div>
+            </div>
+            <div class="asm-right">
+              <div class="asm-status-dot"></div>
+              <svg class="asm-expand" id="expand-${p.id}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="asm-body" id="asm-body-${p.id}">
+            <div class="asm-meta">
+              <div class="asm-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>${p.module}</div>
+              <div class="asm-meta-sep"></div>
+              <div class="asm-meta-item dim">${p.offset}</div>
+              <div class="asm-meta-sep"></div>
+              <div class="asm-meta-item dim">${p.version}</div>
+            </div>
+            <div class="asm-code-block original">
+              <div class="asm-code-header original-header">
+                <div class="asm-code-info"><div class="asm-code-dots"><div class="asm-code-dot r"></div><div class="asm-code-dot y"></div><div class="asm-code-dot g"></div></div><span class="asm-code-label search">ORIGINAL</span><span class="asm-code-count">— ${oC} instr</span></div>
+                <button class="asm-copy-btn" onclick="event.stopPropagation();copyAsm('${p.id}','original')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>COPY</button>
+              </div>
+              <div class="asm-code-body">${p.original.map(l=>renderAsmLine(l,false)).join('')}</div>
+            </div>
+            <div class="asm-code-block patched">
+              <div class="asm-code-header patched-header">
+                <div class="asm-code-info"><div class="asm-code-dots"><div class="asm-code-dot g2"></div><div class="asm-code-dot g3"></div><div class="asm-code-dot g4"></div></div><span class="asm-code-label replace">PATCHED</span><span class="asm-code-count green">— ${mC} mod</span></div>
+                <button class="asm-copy-btn" onclick="event.stopPropagation();copyAsm('${p.id}','patched')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2 2v1"/></svg>COPY</button>
+              </div>
+              <div class="asm-code-body">${p.patched.map(l=>renderAsmLine(l,true)).join('')}</div>
+            </div>
+            <div class="asm-footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><span>${p.version} • STABLE</span></div>
+          </div>
+        </div>`;
+      });
+      c.innerHTML = h;
+    }
+
+    function toggleAsmCard(id) {
+      const b = document.getElementById('asm-body-' + id);
+      const e = document.getElementById('expand-' + id);
+      b.classList.toggle('open');
+      e.classList.toggle('open');
+    }
+
+    function copyAsm(id, type) {
+      const p = asmPatterns.find(x=>x.id===id);
+      const lines = type === 'original' ? p.original : p.patched;
+      const text = lines.map(l => {
+        if (l.t === 'c') return l.v;
+        if (l.t === 'l') return l.v;
+        const addr = l.a ? '  ' + l.a : '            ';
+        const instr = (l.i||'').padEnd(12);
+        const ops = l.o || '';
+        const cmt = l.c ? '    ; ' + l.c : '';
+        return addr + '    ' + instr + ' ' + ops + cmt;
+      }).join('\n');
+      navigator.clipboard.writeText(text).then(() => showToast('✅ Copiado!', 'success')).catch(() => showToast('❌ Erro ao copiar', 'error'));
+    }
+
+    function toggleAsmSection() {
+      const btn = document.getElementById('asm-toggle-btn');
+      const sec = document.getElementById('asm-section');
+      btn.classList.toggle('active');
+      sec.classList.toggle('active');
+      btn.innerHTML = sec.classList.contains('active')
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>OCULTAR CÓDIGOS<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>MOSTRAR CÓDIGOS ASM<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    }
+
+    const fullCode = `; ═══════════════════════════════════════════════════════════
+; CHZ XITER ENGINE v6.2 — ARM Assembly (STABLE)
+; Build: OB52-2026 | Arch: ARM64/ARMv7-A
+; Status: STABLE | Risk: LOW | Detection: SAFE
+; ═══════════════════════════════════════════════════════════
+
+.global _chz_init
+.type   _chz_init, %function
+.align  4
+
+; ─── ANTI-BAN MODULE ───────────────────────────────
+.section .rodata
+ANTI_BAN_CFG:
+    .word   0x00000000      ; TELEMETRY = DISABLED
+    .word   0x00000001      ; CHECKSUM = SPOOFED
+    .word   0x00000001      ; MEMORY = GUARDED
+    .word   0x00000001      ; INPUT = HUMANIZED
+
+; ─── HEADTRICK v6.2 ────────────────────────────────
+.section .text
+_bone_Head_calc:
+    PUSH    {R4-R11, LR}
+    LDR     R0, =0x48656164     ; "Head"
+    BL      _get_bone_ptr
+    LDR     R1, [R0, #0x14]
+    VMOV    S0, #1.18           ; ★ +18% hitbox
+    VMOV    S1, #1.18           ; ★ +18% hitbox
+    VMOV    S2, #1.12           ; ★ +12% depth
+    VSTR    S0, [R1, #0x00]
+    VSTR    S1, [R1, #0x04]
+    VSTR    S2, [R1, #0x08]
+    DMB     SY
+    POP     {R4-R11, PC}
+
+; ─── AIM ASSIST SMOOTH ─────────────────────────────
+_aim_assist_calc:
+    PUSH    {R4-R7, LR}
+    VLDR    S0, [R0, #0x20]
+    VLDR    S1, [R0, #0x24]
+    VLDR    S2, [R1, #0x00]
+    VLDR    S3, [R1, #0x04]
+    VSUB.F32 S4, S0, S2
+    VSUB.F32 S5, S1, S3
+    VMOV    S6, #0.35
+    VMUL.F32 S4, S4, S6
+    VMUL.F32 S5, S5, S6
+    VADD.F32 S2, S2, S4
+    VADD.F32 S3, S3, S5
+    VSTR    S2, [R1, #0x00]
+    VSTR    S3, [R1, #0x04]
+    POP     {R4-R7, PC}
+
+; ─── NO RECOIL 85% ─────────────────────────────────
+_weapon_recoil_apply:
+    PUSH    {R4-R8, LR}
+    VLDR    S0, [R0, #0x10]
+    VLDR    S1, [R0, #0x14]
+    VMOV    S2, #0.15
+    VMUL.F32 S0, S0, S2
+    VMUL.F32 S1, S1, S2
+    VLDR    S3, [R1, #0x40]
+    VLDR    S4, [R1, #0x44]
+    VADD.F32 S3, S3, S0
+    VADD.F32 S4, S4, S1
+    VSTR    S3, [R1, #0x40]
+    VSTR    S4, [R1, #0x44]
+    POP     {R4-R8, PC}
+
+; ─── SPREAD REDUCE 70% ─────────────────────────────
+_bullet_spread_calc:
+    PUSH    {R4-R6, LR}
+    VLDR    S0, [R0, #0x08]
+    VMOV    S1, #0.30
+    VMUL.F32 S0, S0, S1
+    VSTR    S0, [R1, #0x00]
+    POP     {R4-R6, PC}
+
+; ─── ANTI-SHAKE KALMAN ─────────────────────────────
+_kalman_filter:
+    VPUSH   {D8-D15}
+    VMOV    S8, #0.05
+    VMOV    S9, #0.02
+    VLDR    S10, [R0, #0x88]
+    VMUL.F32 S11, S10, S8
+    VMUL.F32 S12, S11, S9
+    VSTR    S12, [R1, #0x00]
+    VPOP    {D8-D15}
+    BX      LR
+
+; ═══════════════════════════════════════════════════════════
+; END — v6.2 STABLE
+; Patterns: 5 | Anti-Ban: 4 | Status: UNDETECTED
+; ═══════════════════════════════════════════════════════════`;
+
+    function generateFullCode() {
+      const pre = document.getElementById('full-code-content');
+      pre.innerHTML = fullCode.split('\n').map(line => {
+        let color = '#555';
+        if (line.startsWith(';')) color = '#444';
+        else if (line.startsWith('.')) color = '#22d3ee';
+        else if (line.includes('★')) color = '#4ade80';
+        else if (/^[_a-zA-Z].*:$/.test(line)) color = '#fbbf24';
+        else if (/^\s+(PUSH|POP|VPUSH|VPOP|LDR|STR|VLDR|VSTR|VMOV|VMUL|VADD|VSUB|BL|BX|DMB)/.test(line)) color = '#7dd3fc';
+        const style = line.startsWith(';') ? 'font-style:italic;' : (/^[_a-zA-Z].*:$/.test(line) ? 'font-weight:700;' : '');
+        return `<span style="color:${color};${style}">${line||'&nbsp;'}</span>`;
+      }).join('\n');
+    }
+
+    function toggleFullCode() { document.getElementById('full-code').classList.toggle('active'); }
+    function copyFullCode() { navigator.clipboard.writeText(fullCode).then(() => showToast('✅ Engine copiada!', 'success')).catch(() => showToast('❌ Erro', 'error')); }
+
+    // ═══ STATE & LOGIC (FOV removido) ═══
+    const state = {
+      isLoggedIn: false, key: '', deviceId: '', isActive: false, currentTab: 'aimbot', themeColor: '#2a2a2a',
+      config: {
+        auxilio: true,
+        bone: 'cabeca',
+        trigger: 'olhar',
+        extras: { antipinadeira: true, antitremedeira: true, fixarcabeca: true, autoheadshot: true, norecoil: true },
+        optimization: { cache: true, background: true, ram: true, battery: true, network: true },
+        fps: '90'
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initDeviceId();
+      initClock();
+      initKeyInput();
+      renderAsmCards();
+      generateFullCode();
+      loadSavedConfig();
+      document.addEventListener('touchstart', function(e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+    });
+
+    function initDeviceId() {
+      let id = localStorage.getItem('chz_device_id');
+      if (!id) {
+        id = 'CHZ-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+        localStorage.setItem('chz_device_id', id);
+      }
+      state.deviceId = id;
+      const ua = navigator.userAgent;
+      let device = 'Desktop';
+      if (/Android/i.test(ua)) {
+        const m = ua.match(/Android[^;]*;([^)]+)/);
+        device = m ? m[1].trim().split(' Build')[0] : 'Android';
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        device = ua.match(/(iPhone|iPad|iPod)/)?.[1] || 'iOS';
+      }
+      document.getElementById('info-device').textContent = device;
+      document.getElementById('info-id').textContent = id;
+    }
+
+    function initClock() {
+      function u() { document.getElementById('info-time').textContent = new Date().toLocaleTimeString('pt-BR', { hour12: false }); }
+      u();
+      setInterval(u, 1000);
+    }
+
+    function initKeyInput() {
+      const input = document.getElementById('keyInput');
+      input.addEventListener('input', e => {
+        let v = e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+        const parts = v.match(/.{1,4}/g);
+        e.target.value = parts ? parts.join('-') : v;
+      });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); login(); } });
+      document.getElementById('loginBtn').addEventListener('click', login);
+    }
+
+    function login() {
+      const input = document.getElementById('keyInput');
+      const key = input.value.trim().toUpperCase();
+      if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+        showToast('❌ Formato: XXXX-XXXX-XXXX', 'error');
+        input.focus();
+        return;
+      }
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div> VERIFICANDO...';
+      setTimeout(() => {
+        state.key = key;
+        state.isLoggedIn = true;
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('mainPanel').classList.add('active');
+        document.getElementById('info-key').textContent = key;
+        showToast('✅ CHZ XITER v6.2 carregada', 'success');
+        btn.disabled = false;
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> ENTRAR';
+      }, 1200);
+    }
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        state.currentTab = tab.dataset.tab;
+      });
+    });
+
+    function toggleSwitch(id) {
+      const t = document.getElementById(id + '-toggle');
+      const a = t.classList.toggle('active');
+      state.config[id] = a;
+      if (id === 'auxilio') document.getElementById('auxilio-dot').classList.toggle('active', a);
+    }
+
+    function toggleExtra(id) {
+      document.getElementById(id + '-toggle').classList.toggle('active');
+      state.config.extras[id] = !state.config.extras[id];
+      updateExtraCount();
+    }
+
+    function toggleOpt(id) {
+      document.getElementById(id + '-toggle').classList.toggle('active');
+      state.config.optimization[id] = !state.config.optimization[id];
+    }
+
+    function updateExtraCount() {
+      const c = Object.values(state.config.extras).filter(Boolean).length;
+      document.getElementById('extra-count').textContent = c + '/5 ativos';
+    }
+
+    function selectTrigger(v) {
+      document.querySelectorAll('.radio-option').forEach(o => {
+        o.classList.toggle('selected', o.querySelector('input').value === v);
+      });
+      state.config.trigger = v;
+    }
+
+    function selectFPS(v) {
+      document.querySelectorAll('.fps-btn').forEach(b => b.classList.toggle('active', b.dataset.fps === v));
+      state.config.fps = v;
+    }
+
+    function selectColor(c) {
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.toggle('active', b.dataset.color === c));
+      state.themeColor = c;
+      showToast('🎨 Tema atualizado', 'success');
+    }
+
+    function toggleActivate() {
+      if (state.isActive) {
+        state.isActive = false;
+        const b = document.getElementById('activateBtn');
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>ATIVAR HEADTRICK v6.2';
+        b.style.background = '#2a2a2a';
+        showToast('⏹ DESATIVADO', 'error');
+      } else {
+        simulateInjection(() => {
+          state.isActive = true;
+          const b = document.getElementById('activateBtn');
+          b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>DESATIVAR';
+          b.style.background = '#3a1a1a';
+          showToast('✅ HEADTRICK ATIVO', 'success');
+        });
+      }
+    }
+
+    function simulateInjection(cb) {
+      const pr = document.getElementById('progress');
+      const f = document.getElementById('progress-fill');
+      const v = document.getElementById('progress-value');
+      pr.classList.add('active');
+      let p = 0;
+      const i = setInterval(() => {
+        p += Math.random() * 20 + 8;
+        if (p > 100) p = 100;
+        f.style.width = p + '%';
+        v.textContent = Math.floor(p) + '%';
+        if (p >= 100) {
+          clearInterval(i);
+          setTimeout(() => {
+            pr.classList.remove('active');
+            f.style.width = '0%';
+            v.textContent = '0%';
+            cb();
+          }, 400);
+        }
+      }, 200);
+    }
+
+    function openFF() {
+      simulateInjection(() => {
+        ['freefire://', 'ff://', 'freefiremax://'].forEach(s => {
+          try { window.location.href = s; } catch (e) {}
+        });
+      });
+    }
+
+    function activateExtras() {
+      const c = Object.values(state.config.extras).filter(Boolean).length;
+      if (c > 0) showToast('✅ ' + c + ' extras ativos', 'success');
+      else showToast('⚠️ Nenhum selecionado', 'warning');
+    }
+
+    function applyOptimization() {
+      showToast('✅ Otimizado • ' + state.config.fps + ' FPS', 'success');
+    }
+
+    function saveConfig() {
+      localStorage.setItem('chz_config', JSON.stringify(state.config));
+      localStorage.setItem('chz_theme', state.themeColor);
+      showToast('✅ Salvo', 'success');
+    }
+
+    function loadConfig() {
+      const s = localStorage.getItem('chz_config');
+      const t = localStorage.getItem('chz_theme');
+      if (s) state.config = JSON.parse(s);
+      if (t) selectColor(t);
+      showToast('✅ Carregado', 'success');
+    }
+
+    function loadSavedConfig() {
+      const s = localStorage.getItem('chz_config');
+      const t = localStorage.getItem('chz_theme');
+      if (s) state.config = JSON.parse(s);
+      if (t) {
+        state.themeColor = t;
+        document.querySelectorAll('.color-btn').forEach(b => b.classList.toggle('active', b.dataset.color === t));
+      }
+    }
+
+    function resetConfig() {
+      localStorage.removeItem('chz_config');
+      localStorage.removeItem('chz_theme');
+      location.reload();
+    }
+
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      t.className = 'toast ' + type;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>
